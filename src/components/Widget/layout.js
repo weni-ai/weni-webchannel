@@ -58,6 +58,8 @@ const WidgetLayout = (props) => {
           transformURLsIntoImages={props.transformURLsIntoImages}
           isConnected={props.isConnected}
           forceThinkingAfterSendingMessage={props.forceThinkingAfterSendingMessage}
+          channelUuid={props.channelUuid}
+          useConnectionOptimization={props.useConnectionOptimization}
         />
       )}
       {!props.embedded && (
@@ -123,6 +125,7 @@ WidgetLayout.propTypes = {
   isConnected: PropTypes.bool,
   forceThinkingAfterSendingMessage: PropTypes.bool,
   channelUuid: PropTypes.string,
+  useConnectionOptimization: PropTypes.bool
 };
 
 export default connect(mapStateToProps)(WidgetLayout);

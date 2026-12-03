@@ -41,6 +41,8 @@ const Conversation = props => (
       customAutoComplete={props.customAutoComplete}
       isConnected={props.isConnected}
       forceThinkingAfterSendingMessage={props.forceThinkingAfterSendingMessage}
+      channelUuid={props.channelUuid}
+      useConnectionOptimization={props.useConnectionOptimization}
     />
     {React.createElement(
       'a',
@@ -77,6 +79,8 @@ Conversation.propTypes = {
   transformURLsIntoImages: PropTypes.bool,
   isConnected: PropTypes.bool,
   forceThinkingAfterSendingMessage: PropTypes.bool,
+  channelUuid: PropTypes.string,
+  useConnectionOptimization: PropTypes.bool
 };
 
 export default Conversation;

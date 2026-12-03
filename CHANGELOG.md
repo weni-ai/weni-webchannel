@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [2.27.3] (2026-12-03)
+
+### Bug Fixes
+
+* fix(send-button): keep the send button enabled when connection optimization defers the socket until the first message
+
 ## [2.27.2] (2026-04-24)
 
 ### Bug Fixes

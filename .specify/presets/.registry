@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "presets": {
+    "vtex-cx-engineering": {
+      "version": "1.2.0",
+      "source": "local",
+      "manifest_hash": "sha256:7977852690ff32d74c8172559441bf3ba2c129fbfeb9016575d17d7b0b677a2b",
+      "enabled": true,
+      "priority": 10,
+      "registered_commands": {
+        "cursor-agent": [
+          "speckit.specify"
+        ]
+      },
+      "registered_skills": {
+        "cursor-agent": [
+          "speckit-specify"
+        ]
+      },
+      "installed_at": "2026-12-01T14:00:10.148727+00:00"
+    }
+  }
+}

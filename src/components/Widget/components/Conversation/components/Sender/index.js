@@ -13,6 +13,7 @@ import PropTypes from 'prop-types';
 import React, { useEffect, useRef, useState } from 'react';
 import { connect } from 'react-redux';
 import { audioToMp3Blob } from 'utils/audioToMp3Blob';
+import { connectionOptimization } from 'utils/connectionOptimization';
 import { store } from '../../../../../../index';
 
 import './style.scss';
@@ -36,6 +37,8 @@ function Sender({
   customAutoComplete,
   isConnected,
   forceThinkingAfterSendingMessage,
+  channelUuid,
+  useConnectionOptimization = false
 }) {
   const formEl = useRef();
   const inputEl = useRef();
@@ -294,6 +297,16 @@ function Sender({
     };
   });
 
+  const isSendButtonDisabled = connectionOptimization.isSendButtonDisabled({
+    props: {
+      isConnected,
+      disabledInput,
+      userInput,
+      useConnectionOptimization,
+      channelUuid
+    }
+  });
+
   return userInput === 'hide' ? (
     <div />
   ) : (
@@ -366,7 +379,7 @@ function Sender({
             <img src={iconMic} alt="Microphone" className="camera-and-microphone__microphone" onClick={startRecording} />
           </section>
         ) : suggestionsConfig.automaticSend && !isAudioRecording && !isVideoRecording ? null : (
-          <button type="submit" className="push-send" disabled={!isConnected}>
+          <button type="submit" className="push-send" disabled={isSendButtonDisabled}>
             <img src={isVideoRecording && !isVideoPaused ? iconPhotoCameraLight : iconSend} className="push-send-icon" alt="send message" />
           </button>
         )}
@@ -405,6 +418,8 @@ Sender.propTypes = {
   selectedSuggestion: PropTypes.string,
   isConnected: PropTypes.bool,
   forceThinkingAfterSendingMessage: PropTypes.bool,
+  channelUuid: PropTypes.string,
+  useConnectionOptimization: PropTypes.bool
 };
 
 export default connect(mapStateToProps, mapDispatchToProps)(Sender);
